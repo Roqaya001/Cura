@@ -7,7 +7,7 @@ const cors = require("cors");
 const User = require("./models/User");
 
 const app = express();
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:3000" }));
 app.use(express.json());
 
 const signToken = (userId) =>
@@ -70,6 +70,16 @@ app.get("/api/auth/me", authMiddleware, async (req, res) => {
   const user = await User.findById(req.user.sub).select("_id name email");
   if (!user) return res.status(404).json({ error: "User not found" });
   res.json({ user });
+});
+
+app.delete("/api/auth/me", authMiddleware, async (req, res) => {
+  try {
+    const deleted = await User.findByIdAndDelete(req.user.sub);
+    if (!deleted) return res.status(404).json({ error: "User not found" });
+    res.json({ ok: true });
+  } catch {
+    res.status(500).json({ error: "Failed to delete account" });
+  }
 });
 
 mongoose

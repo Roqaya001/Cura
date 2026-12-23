@@ -1,128 +1,112 @@
-import React, { createContext, useContext, useReducer, useEffect, useState, useCallback, useRef } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 
-const StoreContext = createContext();
+const StoreContext = createContext(null);
 const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
-function cartReducer(state, action) {
-  switch (action.type) {
-    case "ADD": {
-      const existing = state.find((item) => item.id === action.product.id);
-      if (existing) {
-        return state.map((item) =>
-          item.id === action.product.id ? { ...item, qty: item.qty + 1 } : item
-        );
-      }
-      return [...state, { ...action.product, qty: 1 }];
-    }
-    case "UPDATE_QTY":
-      return state
-        .map((item) => (item.id === action.id ? { ...item, qty: item.qty + action.delta } : item))
-        .filter((item) => item.qty > 0);
-    case "REMOVE":
-      return state.filter((item) => item.id !== action.id);
-    case "CLEAR":
-      return [];
-    default:
-      return state;
-  }
-}
-
 export function StoreProvider({ children }) {
-  const [cart, dispatch] = useReducer(cartReducer, [], () => {
-    const saved = localStorage.getItem("lumi_cart");
-    return saved ? JSON.parse(saved) : [];
+  const [cart, setCart] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("cura_cart") || "[]"); } catch { return []; }
   });
-
   const [favorites, setFavorites] = useState(() => {
-    const saved = localStorage.getItem("lumi_favs");
-    return saved ? JSON.parse(saved) : [];
+    try { return JSON.parse(localStorage.getItem("cura_favs") || "[]"); } catch { return []; }
   });
-
-  const [token, setToken] = useState(() => localStorage.getItem("lumi_token") || "");
+  const [token, setToken] = useState(() => localStorage.getItem("cura_token") || "");
   const [user, setUser] = useState(null);
   const [toast, setToast] = useState("");
-  const toastTimer = useRef(null);
 
   const showToast = useCallback((msg) => {
-    clearTimeout(toastTimer.current);
     setToast(msg);
-    toastTimer.current = setTimeout(() => setToast(""), 2500);
   }, []);
 
   useEffect(() => {
-    localStorage.setItem("lumi_cart", JSON.stringify(cart));
-  }, [cart]);
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 2200);
+    return () => clearTimeout(t);
+  }, [toast]);
 
-  useEffect(() => {
-    localStorage.setItem("lumi_favs", JSON.stringify(favorites));
-  }, [favorites]);
+  useEffect(() => { localStorage.setItem("cura_cart", JSON.stringify(cart)); }, [cart]);
+  useEffect(() => { localStorage.setItem("cura_favs", JSON.stringify(favorites)); }, [favorites]);
 
   useEffect(() => {
     if (!token) {
+      localStorage.removeItem("cura_token");
       setUser(null);
-      localStorage.removeItem("lumi_token");
       return;
     }
-    localStorage.setItem("lumi_token", token);
-    fetch(`${API_URL}/api/auth/me`, {
-      headers: { Authorization: `Bearer ${token}` }
-    })
+    localStorage.setItem("cura_token", token);
+    fetch(`${API_URL}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data) => setUser(data.user))
-      .catch(() => {
-        setToken("");
-        setUser(null);
-      });
+      .then((d) => setUser(d.user))
+      .catch(() => { setToken(""); setUser(null); });
   }, [token]);
 
-  const authRequest = useCallback(async (endpoint, payload) => {
+  const authSubmit = async (endpoint, body) => {
     const res = await fetch(`${API_URL}${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(body)
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Authentication failed");
+    if (!res.ok) throw new Error(data.error || "Auth failed");
     setToken(data.token);
     setUser(data.user);
     return data.user;
-  }, []);
+  };
 
-  const login = useCallback((email, password) => authRequest("/api/auth/login", { email, password }), [authRequest]);
-  const register = useCallback(
-    (name, email, password) => authRequest("/api/auth/register", { name, email, password }),
-    [authRequest]
-  );
-  const logout = useCallback(() => {
+  const login = (email, password) => authSubmit("/api/auth/login", { email, password });
+  const register = (name, email, password) => authSubmit("/api/auth/register", { name, email, password });
+
+  const logout = () => {
     setToken("");
     setUser(null);
-    showToast("Signed out");
-  }, [showToast]);
+    showToast("Logged out");
+  };
 
-  const addToCart = useCallback(
-    (product) => {
-      dispatch({ type: "ADD", product });
-      showToast(`Added ${product.name} to bag`);
-    },
-    [showToast]
-  );
+  const deleteAccount = async () => {
+    const res = await fetch(`${API_URL}/api/auth/me`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!res.ok) throw new Error("Could not delete account");
+    setToken("");
+    setUser(null);
+    showToast("Account deleted");
+  };
 
-  const toggleFavorite = useCallback(
-    (id, name) => {
-      setFavorites((prev) => {
-        const exists = prev.includes(id);
-        showToast(exists ? `Removed ${name}` : `Saved ${name}`);
-        return exists ? prev.filter((x) => x !== id) : [...prev, id];
-      });
-    },
-    [showToast]
-  );
+  const addToCart = (product) => {
+    setCart((prev) => {
+      const hit = prev.find((i) => i.id === product.id);
+      return hit
+        ? prev.map((i) => (i.id === product.id ? { ...i, qty: i.qty + 1 } : i))
+        : [...prev, { ...product, qty: 1 }];
+    });
+    showToast(`Added ${product.name}`);
+  };
 
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
+  const updateQty = (id, delta) => {
+    setCart((prev) =>
+      prev.map((i) => (i.id === id ? { ...i, qty: i.qty + delta } : i)).filter((i) => i.qty > 0)
+    );
+  };
+
+  const clearCart = () => setCart([]);
+
+  const toggleFavorite = (id, name) => {
+    setFavorites((prev) => {
+      const exists = prev.includes(id);
+      showToast(exists ? `Removed ${name} from likes` : `Liked ${name}`);
+      return exists ? prev.filter((x) => x !== id) : [...prev, id];
+    });
+  };
 
   return (
     <StoreContext.Provider
-      value={{ cart, dispatch, addToCart, favorites, toggleFavorite, user, login, register, logout, toast, showToast }}
+      value={{
+        cart, addToCart, updateQty, clearCart,
+        favorites, toggleFavorite,
+        user, login, register, logout, deleteAccount,
+        toast, showToast
+      }}
     >
       {children}
     </StoreContext.Provider>
@@ -130,4 +114,3 @@ export function StoreProvider({ children }) {
 }
 
 export const useStore = () => useContext(StoreContext);
-export default StoreContext;
