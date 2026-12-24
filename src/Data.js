@@ -67,7 +67,7 @@ const products = [
     skinType: "All Skin",
     price: 2900,
     rating: 4.9,
-    image: img("COSRX Advanced Snail 96 Mucin Power Essence.avif"),
+    image: img("COSRX Advanced Snail 96 Mucin Power Essence.png"),
     description: "Lightweight hydrating essence that repairs damaged skin and adds a healthy glow.",
     ingredients: ["96% Snail Secretion Filtrate", "Sodium Hyaluronate", "Allantoin"],
     howToUse: "After cleansing and toning, apply a few pumps onto damp skin and pat gently to absorb."
@@ -295,7 +295,7 @@ const products = [
     skinType: "Sensitive",
     price: 3200,
     rating: 4.9,
-    image: img("La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF 50+.avif"),
+    image: img("La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF 50+.png"),
     description: "Ultra-light, non-greasy sunscreen offering high protection with zero white cast.",
     ingredients: ["Mexoryl 400", "Vitamin E", "Thermal Spring Water"],
     howToUse: "Shake well and apply generously to face and neck 15 minutes before sun exposure. Reapply every 2 hours."
@@ -464,7 +464,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 2700,
     rating: 4.9,
-    image: img("La Roche-Posay Cicaplast Baume B5+.jfif"),
+    image: img("La Roche-Posay Cicaplast Baume B5+.png"),
     description: "Multi-purpose soothing balm that repairs irritated, dry, or chapped skin.",
     ingredients: ["Panthenol (Vitamin B5)", "Madecassoside", "Shea Butter"],
     howToUse: "Apply a thin layer to dry or irritated areas twice daily."

@@ -14,9 +14,14 @@ function getTopRatedProducts(list, count = 3) {
     .slice(0, count);
 }
 
+function getHighestPricedProducts(list, count = 3) {
+  return [...list]
+    .sort((a, b) => b.price - a.price || b.rating - a.rating)
+    .slice(0, count);
+}
 function TopProductsSection({ products, onSelect }) {
   const { addToCart, favorites, toggleFavorite } = useStore();
-  const topThree = useMemo(() => getTopRatedProducts(products, 3), [products]);
+  const topThree = useMemo(() => getHighestPricedProducts (products, 3), [products]);
 
   return (
     <section className="page-container top-products-section">
