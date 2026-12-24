@@ -7,7 +7,7 @@ const products = [
     skinType: "Normal to Oily",
     price: 2400,
     rating: 4.8,
-    image: img("CeraVe Foaming Facial Cleanser.jfif"),
+    image: img("CeraVe Foaming Facial Cleanser.png"),
     description: "A gentle gel cleanser that removes excess oil and dirt without disrupting the skin barrier.",
     ingredients: ["Ceramides", "Hyaluronic Acid", "Niacinamide"],
     howToUse: "Wet face with lukewarm water, massage a coin-sized amount in circular motions, and rinse thoroughly."
@@ -19,7 +19,7 @@ const products = [
     skinType: "Oily & Acne-Prone",
     price: 2800,
     rating: 4.7,
-    image: img("La Roche-Posay Effaclar Purifying Foaming Gel.webp"),
+    image: img("La Roche-Posay Effaclar Purifying Foaming Gel.png"),
     description: "Soap-free foaming gel specifically formulated for oily and acne-prone skin.",
     ingredients: ["Zinc PCA", "Thermal Spring Water", "Citric Acid"],
     howToUse: "Lather in hands with a little water, apply to face gently, and rinse well morning and night."
@@ -31,7 +31,7 @@ const products = [
     skinType: "Sensitive",
     price: 2200,
     rating: 4.9,
-    image: img("Bioderma Sensibio H2O Micellar Water.avif"),
+    image: img("Bioderma Sensibio H2O Micellar Water.png"),
     description: "Iconic no-rinse micellar water that removes makeup and soothes sensitive skin.",
     ingredients: ["Cucumber Fruit Extract", "Glycerin", "Fatty Acid Esters"],
     howToUse: "Soak a cotton pad and gently wipe face and eyes until clean. No rinsing required."
@@ -43,7 +43,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 1900,
     rating: 4.6,
-    image: img("Cetaphil Gentle Skin Cleanser.avif"),
+    image: img("Cetaphil Gentle Skin Cleanser.png"),
     description: "A creamy, non-foaming cleanser designed for dry and sensitive skin.",
     ingredients: ["Niacinamide", "Panthenol (Pro-Vitamin B5)", "Glycerin"],
     howToUse: "Apply a liberal amount to skin, rub gently, and either rinse with water or wipe off with a soft cloth."
@@ -55,7 +55,7 @@ const products = [
     skinType: "All Skin",
     price: 1800,
     rating: 4.5,
-    image: img("COSRX Low pH Good Morning Gel Cleanser.avif"),
+    image: img("COSRX Low pH Good Morning Gel Cleanser.png"),
     description: "A mildly acidic gel cleanser that refines skin texture without stripping natural oils.",
     ingredients: ["Tea Tree Oil", "Betaine Salicylate (BHA)", "Saccharomyces Ferment"],
     howToUse: "Gently massage onto wet skin in the morning and rinse with lukewarm water."
@@ -79,7 +79,7 @@ const products = [
     skinType: "Normal to Oily",
     price: 2500,
     rating: 4.7,
-    image: img("The Ordinary Glycolic Acid 7% Toning Solution.webp"),
+    image: img("The Ordinary Glycolic Acid 7% Toning Solution.png"),
     description: "Exfoliating toner that brightens dull skin and improves uneven texture.",
     ingredients: ["7% Glycolic Acid (AHA)", "Tasmanian Pepperberry", "Aloe Vera"],
     howToUse: "Sweep across clean, dry skin with a cotton pad once daily in the evening. Always use sunscreen the next day."
@@ -91,7 +91,7 @@ const products = [
     skinType: "Sensitive & Acne-Prone",
     price: 2700,
     rating: 4.8,
-    image: img("Anua Heartleaf 77% Soothing Toner.webp"),
+    image: img("Anua Heartleaf 77% Soothing Toner.png"),
     description: "Calming watery toner that reduces redness and balances oil production.",
     ingredients: ["77% Heartleaf Extract", "Centella Asiatica", "Panthenol"],
     howToUse: "Apply directly with hands or a cotton pad after cleansing, patting gently until absorbed."
@@ -103,7 +103,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 2600,
     rating: 4.6,
-    image: img("Klairs Supple Preparation Unscented Toner.avif"),
+    image: img("Klairs Supple Preparation Unscented Toner.png"),
     description: "Fragrance-free hydrating toner that preps skin to absorb serums better.",
     ingredients: ["Hyaluronic Acid", "Beta-Glucan", "Centella Asiatica"],
     howToUse: "Pour a small amount into palms and gently pat onto face after washing."
@@ -115,7 +115,7 @@ const products = [
     skinType: "All Skin",
     price: 2400,
     rating: 4.4,
-    image: img("Pixi Glow Tonic.avif"),
+    image: img("Pixi Glow Tonic.png"),
     description: "Alcohol-free exfoliating toner that gently buffs away dead skin cells.",
     ingredients: ["5% Glycolic Acid", "Aloe Vera", "Ginseng"],
     howToUse: "Saturate a cotton pad and sweep across face and neck after cleansing, avoiding the eye area."
@@ -127,7 +127,7 @@ const products = [
     skinType: "Oily & Combo",
     price: 1600,
     rating: 4.7,
-    image: img("The Ordinary Niacinamide 10% + Zinc 1%.jpg"),
+    image: img("The Ordinary Niacinamide 10% + Zinc 1%.png"),
     description: "High-strength vitamin serum that minimizes pores and controls excess sebum.",
     ingredients: ["10% Niacinamide", "1% Zinc PCA", "Glycerin"],
     howToUse: "Apply 2–3 drops to the entire face morning and evening before heavier creams."
@@ -139,7 +139,7 @@ const products = [
     skinType: "All Skin",
     price: 1700,
     rating: 4.6,
-    image: img("The Ordinary Hyaluronic Acid 2% + B5.webp"),
+    image: img("The Ordinary Hyaluronic Acid 2% + B5.png"),
     description: "Plumping hydration serum that attracts moisture to multiple layers of the skin.",
     ingredients: ["Hyaluronic Acid", "Vitamin B5 (Panthenol)", "Glycerin"],
     howToUse: "Apply a few drops to damp skin morning and night before moisturizing."
@@ -151,7 +151,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 3900,
     rating: 4.8,
-    image: img("La Roche-Posay Hyalu B5 Serum.jfif"),
+    image: img("La Roche-Posay Hyalu B5 Serum.png"),
     description: "Anti-aging hydrating serum designed to plump fine lines and restore elasticity.",
     ingredients: ["Pure Hyaluronic Acid", "Vitamin B5", "Madecassoside"],
     howToUse: "Apply 3–4 drops to face and neck morning and evening on clean skin."
@@ -163,7 +163,7 @@ const products = [
     skinType: "Oily & Acne-Prone",
     price: 2400,
     rating: 4.8,
-    image: img("Beauty of Joseon Glow Serum.avif"),
+    image: img("Beauty of Joseon Glow Serum.png"),
     description: "Honey-like serum that calms inflammation and gives skin a radiant finish.",
     ingredients: ["60% Propolis Extract", "2% Niacinamide", "BHA"],
     howToUse: "Apply 2–3 drops onto face and gently pat to help absorption."
@@ -175,7 +175,7 @@ const products = [
     skinType: "All Skin",
     price: 1500,
     rating: 4.4,
-    image: img("Garnier Vitamin C Brightening Serum.avif"),
+    image: img("Garnier Vitamin C Brightening Serum.png"),
     description: "Everyday brightening serum aimed at reducing dark spots and dullness.",
     ingredients: ["Vitamin C derivative", "Niacinamide", "Salicylic Acid"],
     howToUse: "Apply one full dropper to clean, dry skin every morning before moisturizer and SPF."
@@ -187,7 +187,7 @@ const products = [
     skinType: "Normal to Dry",
     price: 2300,
     rating: 4.8,
-    image: img("CeraVe Moisturizing Lotion.jpg"),
+    image: img("CeraVe Moisturizing Lotion.png"),
     description: "Lightweight, oil-free daily lotion that provides 24-hour hydration for face and body.",
     ingredients: ["Ceramides", "Hyaluronic Acid", "Glycerin"],
     howToUse: "Apply liberally as often as needed to clean face and body."
@@ -199,7 +199,7 @@ const products = [
     skinType: "Oily & Combo",
     price: 2200,
     rating: 4.7,
-    image: img("Neutrogena Hydro Boost Water Gel.jfif"),
+    image: img("Neutrogena Hydro Boost Water Gel.png"),
     description: "Cooling gel moisturizer that absorbs instantly and leaves skin supple without greasiness.",
     ingredients: ["Hyaluronic Acid", "Olive Extract", "Glycerin"],
     howToUse: "Smooth evenly over face and neck morning and night after serum."
@@ -211,7 +211,7 @@ const products = [
     skinType: "Oily & Combo",
     price: 2800,
     rating: 4.6,
-    image: img("COSRX Oil-Free Ultra-Moisturizing Lotion.avif"),
+    image: img("COSRX Oil-Free Ultra-Moisturizing Lotion.png"),
     description: "Silky, lightweight lotion ideal for oily and combination skin types.",
     ingredients: ["70% Birch Sap", "Panthenol", "Allantoin"],
     howToUse: "Gently apply a proper amount to face after cleansing, toning, and serum."
@@ -223,7 +223,7 @@ const products = [
     skinType: "All Skin",
     price: 1700,
     rating: 4.5,
-    image: img("The Ordinary Natural Moisturizing Factors + HA.avif"),
+    image: img("The Ordinary Natural Moisturizing Factors + HA.png"),
     description: "Non-greasy daily cream that mimics the skin's natural hydration barrier.",
     ingredients: ["Amino Acids", "Ceramides", "Hyaluronic Acid"],
     howToUse: "Apply after serums as needed for effective surface hydration."
@@ -235,7 +235,7 @@ const products = [
     skinType: "Normal to Dry",
     price: 850,
     rating: 4.3,
-    image: img("Nivea Soft Refreshingly Soft Moisturizing Cream.avif"),
+    image: img("Nivea Soft Refreshingly Soft Moisturizing Cream.png"),
     description: "Classic, fast-absorbing everyday cream for soft, smooth skin on a budget.",
     ingredients: ["Jojoba Oil", "Vitamin E", "Glycerin"],
     howToUse: "Smooth generously onto clean skin whenever it feels dry."
@@ -247,7 +247,7 @@ const products = [
     skinType: "All Skin",
     price: 2500,
     rating: 4.9,
-    image: img("Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+.webp"),
+    image: img("Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+.png"),
     description: "Creamy, moisturizer-like Korean sunscreen that leaves a natural dewy finish.",
     ingredients: ["30% Rice Extract", "Grain Probiotics", "Niacinamide"],
     howToUse: "Apply two finger-lengths evenly over face as the final step of your morning routine."
@@ -259,7 +259,7 @@ const products = [
     skinType: "Oily & Acne-Prone",
     price: 3100,
     rating: 4.8,
-    image: img("Eucerin Oil Control Sun Gel-Cream Dry Touch SPF 50+.avif"),
+    image: img("Eucerin Oil Control Sun Gel-Cream Dry Touch SPF 50+.png"),
     description: "Matte-finish sunscreen formulated specifically for oily and acne-prone skin.",
     ingredients: ["L-Carnitine", "Licochalcone A", "Glycyrrhetinic Acid"],
     howToUse: "Apply liberally before sun exposure and reapply frequently, especially after sweating."
@@ -271,7 +271,7 @@ const products = [
     skinType: "All Skin",
     price: 2900,
     rating: 4.6,
-    image: img("Bioderma Photoderm Aquafluide SPF 50+.avif"),
+    image: img("Bioderma Photoderm Aquafluide SPF 50+.png"),
     description: "Fluid, water-like sunscreen that feels weightless and dries down matte.",
     ingredients: ["Vitamin E", "Cellular Bioprotection Complex"],
     howToUse: "Apply evenly and generously before sun exposure."
@@ -283,7 +283,7 @@ const products = [
     skinType: "All Skin",
     price: 2100,
     rating: 4.5,
-    image: img("Garnier Ambre Solaire Super UV Anti-Dark Spots Fluid SPF 50+.jpg"),
+    image: img("Garnier Ambre Solaire Super UV Anti-Dark Spots Fluid SPF 50+.png"),
     description: "Affordable daily fluid sunscreen enriched with hydration to prevent dark spots.",
     ingredients: ["Hyaluronic Acid", "Vitamin E"],
     howToUse: "Shake well and apply every morning as the last step of skincare."
@@ -308,7 +308,7 @@ const products = [
     skinType: "Sensitive",
     price: 950,
     rating: 4.4,
-    image: img("Garnier SkinActive Micellar Cleansing Water (Pink Cap).jfif"),
+    image: img("Garnier SkinActive Micellar Cleansing Water (Pink Cap).png"),
     description: "Affordable everyday makeup remover suitable for all skin types, including sensitive skin.",
     ingredients: ["Glycerin", "Hexylene Glycol", "Poloxamer 184"],
     howToUse: "Saturate a cotton pad and press gently over closed eyes and face to dissolve makeup."
@@ -320,7 +320,7 @@ const products = [
     skinType: "Sensitive",
     price: 1100,
     rating: 4.3,
-    image: img("Simple Kind to Skin Refreshing Facial Wash.avif"),
+    image: img("Simple Kind to Skin Refreshing Facial Wash.png"),
     description: "A 100% soap-free gel wash that leaves skin feeling clean, fresh, and hydrated.",
     ingredients: ["Pro-Vitamin B5", "Vitamin E", "Triple Purified Water"],
     howToUse: "Lather a small amount in hands, massage onto damp skin, and rinse off."
@@ -332,7 +332,7 @@ const products = [
     skinType: "All Skin",
     price: 2600,
     rating: 4.7,
-    image: img("Banila Co Clean It Zero Cleansing Balm.avif"),
+    image: img("Banila Co Clean It Zero Cleansing Balm.png"),
     description: "A sorbet-like balm that melts away waterproof makeup and sunscreen effortlessly.",
     ingredients: ["Acerola Extract", "Vitamin C", "Vitamin E"],
     howToUse: "Scoop a small amount onto dry hands, massage onto dry face, add water to emulsify, and rinse."
@@ -344,7 +344,7 @@ const products = [
     skinType: "Normal to Oily",
     price: 1700,
     rating: 4.4,
-    image: img("Neutrogena Hydro Boost Water Gel Cleanser.jfif"),
+    image: img("Neutrogena Hydro Boost Water Gel Cleanser.png"),
     description: "Lightweight foaming gel that lifts away impurities while boosting hydration.",
     ingredients: ["Hyaluronic Acid", "Glycerin"],
     howToUse: "Wet face, pump into hands, work into a lather, massage gently, and rinse."
@@ -356,7 +356,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 2100,
     rating: 4.5,
-    image: img("The Ordinary Squalane Cleanser.webp"),
+    image: img("The Ordinary Squalane Cleanser.png"),
     description: "A moisturizing balm-to-oil cleanser that removes makeup and leaves skin smooth.",
     ingredients: ["Squalane", "Sucrose Stearate", "Glycerin"],
     howToUse: "Rub product between palms for 10–30 seconds until it melts into an oil, massage onto dry face, and rinse."
@@ -368,7 +368,7 @@ const products = [
     skinType: "Oily & Acne-Prone",
     price: 2300,
     rating: 4.5,
-    image: img("Some By Mi AHA BHA PHA 30 Days Miracle Toner.avif"),
+    image: img("Some By Mi AHA BHA PHA 30 Days Miracle Toner.png"),
     description: "Gentle exfoliating toner formulated to clear pores and calm breakouts.",
     ingredients: ["Tea Tree Leaf Water", "Niacinamide", "Salicylic Acid"],
     howToUse: "Soak a cotton pad and wipe gently over the face after cleansing."
@@ -380,7 +380,7 @@ const products = [
     skinType: "Normal to Dry",
     price: 1800,
     rating: 4.3,
-    image: img("Thayers Alcohol-Free Rose Petal Witch Hazel Toner.jfif"),
+    image: img("Thayers Alcohol-Free Rose Petal Witch Hazel Toner.png"),
     description: "Refreshing botanical toner that tightens pores and softens skin.",
     ingredients: ["Witch Hazel", "Rose Water", "Aloe Vera"],
     howToUse: "Apply with a cotton ball or pad after cleansing, morning and evening."
@@ -392,7 +392,7 @@ const products = [
     skinType: "Oily & Acne-Prone",
     price: 1600,
     rating: 4.5,
-    image: img("The Ordinary Salicylic Acid 2% Solution.webp"),
+    image: img("The Ordinary Salicylic Acid 2% Solution.png"),
     description: "Targeted BHA treatment that unclogs pores and fights active blemishes.",
     ingredients: ["2% Salicylic Acid", "Witch Hazel"],
     howToUse: "Apply a small dot directly onto blemishes or a thin layer over acne-prone areas at night."
@@ -404,7 +404,7 @@ const products = [
     skinType: "All Skin",
     price: 2600,
     rating: 4.6,
-    image: img("L'Oréal Paris Revitalift 1.5% Pure Hyaluronic Acid Serum.jpg"),
+    image: img("L'Oréal Paris Revitalift 1.5% Pure Hyaluronic Acid Serum.png"),
     description: "Fast-absorbing plumping serum that smooths dry skin and fine lines.",
     ingredients: ["Macro and Micro Hyaluronic Acid", "Glycerin"],
     howToUse: "Smooth 2–3 drops onto clean, slightly damp skin morning and night."
@@ -416,7 +416,7 @@ const products = [
     skinType: "All Skin",
     price: 1900,
     rating: 4.6,
-    image: img("The Ordinary Alpha Arbutin 2% + HA.webp"),
+    image: img("The Ordinary Alpha Arbutin 2% + HA.png"),
     description: "Concentrated serum that fades hyperpigmentation and post-acne dark marks.",
     ingredients: ["2% Alpha Arbutin", "Hyaluronic Acid"],
     howToUse: "Apply a few drops to face morning and evening after cleansing."
@@ -428,7 +428,7 @@ const products = [
     skinType: "Oily & Acne-Prone",
     price: 3200,
     rating: 4.7,
-    image: img("CeraVe Resurfacing Retinol Serum.jpg"),
+    image: img("CeraVe Resurfacing Retinol Serum.png"),
     description: "Gentle retinol serum that smooths post-acne marks and refines pores.",
     ingredients: ["Encapsulated Retinol", "Licorice Root Extract", "Ceramides"],
     howToUse: "Apply evenly to dry skin at night. Start 2–3 times a week and wear sunscreen daily."
@@ -440,7 +440,7 @@ const products = [
     skinType: "Normal to Dry",
     price: 1800,
     rating: 4.5,
-    image: img("The Ordinary Retinol 0.5% in Squalane.jpg"),
+    image: img("The Ordinary Retinol 0.5% in Squalane.png"),
     description: "Water-free retinol solution that targets fine lines, uneven tone, and texture.",
     ingredients: ["0.5% Retinol", "Squalane", "Jojoba Oil"],
     howToUse: "Apply a few drops at night before moisturizer. Avoid using with other strong acids."
@@ -452,7 +452,7 @@ const products = [
     skinType: "Sensitive",
     price: 3400,
     rating: 4.8,
-    image: img("Vichy Minéral 89 Hyaluronic Acid Booster.jfif"),
+    image: img("Vichy Minéral 89 Hyaluronic Acid Booster.png"),
     description: "Strengthening daily booster that fortifies the skin barrier against pollution.",
     ingredients: ["89% Vichy Volcanic Water", "Hyaluronic Acid"],
     howToUse: "Apply 2 pumps to clean skin as the first step of your routine, morning and night."
@@ -476,7 +476,7 @@ const products = [
     skinType: "Sensitive",
     price: 2600,
     rating: 4.7,
-    image: img("Avene Cicalfate+ Restorative Protective Cream.jfif"),
+    image: img("Avene Cicalfate+ Restorative Protective Cream.png"),
     description: "Rich barrier cream that calms redness and speeds up skin recovery.",
     ingredients: ["C+-Restore", "Copper-Zinc Sulfate", "Avène Thermal Spring Water"],
     howToUse: "Apply twice daily to clean, dry skin on affected areas."
@@ -488,7 +488,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 3100,
     rating: 4.8,
-    image: img("Bioderma Atoderm Intensive Baume.jfif"),
+    image: img("Bioderma Atoderm Intensive Baume.png"),
     description: "Ultra-soothing cream designed for very dry, sensitive, and itchy skin.",
     ingredients: ["Ceramides", "Vitamin PP (Niacinamide)", "Sunflower Seed Oil"],
     howToUse: "Apply once or twice daily to thoroughly cleansed face and body."
@@ -500,7 +500,7 @@ const products = [
     skinType: "Normal to Dry",
     price: 2900,
     rating: 4.7,
-    image: img("Embryolisse Lait-Crème Concentré.jfif"),
+    image: img("Embryolisse Lait-Crème Concentré.png"),
     description: "Iconic French multitasking moisturizer that doubles as a makeup primer.",
     ingredients: ["Shea Butter", "Beeswax", "Aloe Vera", "Soy Proteins"],
     howToUse: "Apply a small amount to clean, dry skin as a daily moisturizer or primer."
@@ -512,7 +512,7 @@ const products = [
     skinType: "All Skin",
     price: 1800,
     rating: 4.4,
-    image: img("The Ordinary Caffeine Solution 5% + EGCG.webp"),
+    image: img("The Ordinary Caffeine Solution 5% + EGCG.png"),
     description: "Lightweight eye serum that helps reduce puffiness and dark circles.",
     ingredients: ["5% Caffeine", "EGCG (Green Tea Extract)"],
     howToUse: "Gently massage a tiny amount onto the eye contour morning and evening."
@@ -524,7 +524,7 @@ const products = [
     skinType: "All Skin",
     price: 2500,
     rating: 4.8,
-    image: img("Beauty of Joseon Revive Eye Serum Ginseng + Retinal.avif"),
+    image: img("Beauty of Joseon Revive Eye Serum Ginseng + Retinal.png"),
     description: "Gentle anti-aging eye cream that improves elasticity and smooths fine lines.",
     ingredients: ["Ginseng Root Extract", "Retinal Liposome", "Niacinamide"],
     howToUse: "Gently pat a pea-sized amount around the eye area at night."
@@ -536,7 +536,7 @@ const products = [
     skinType: "All Skin",
     price: 2400,
     rating: 4.6,
-    image: img("CeraVe Eye Repair Cream.jfif"),
+    image: img("CeraVe Eye Repair Cream.png"),
     description: "Hydrating under-eye cream that brightens dark circles and restores the moisture barrier.",
     ingredients: ["Ceramides", "Hyaluronic Acid", "Marine & Botanical Complex"],
     howToUse: "Apply in small dots around the eye area and gently smooth until absorbed."
@@ -548,7 +548,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 2300,
     rating: 4.9,
-    image: img("Laneige Lip Sleeping Mask (Berry).webp"),
+    image: img("Laneige Lip Sleeping Mask (Berry).png"),
     description: "Rich overnight lip balm that melts away dead skin for soft, plump lips by morning.",
     ingredients: ["Berry Fruit Complex", "Vitamin C", "Shea Butter", "Coconut Oil"],
     howToUse: "Apply a generous layer to lips before bed; wipe off excess in the morning."
@@ -560,7 +560,7 @@ const products = [
     skinType: "Dry & Sensitive",
     price: 750,
     rating: 4.7,
-    image: img("Vaseline Lip Therapy (Rosy Lips).jpg"),
+    image: img("Vaseline Lip Therapy (Rosy Lips).png"),
     description: "Budget-friendly moisturizing lip balm that locks in moisture with a subtle tint.",
     ingredients: ["Petroleum Jelly", "Rose Oil", "Sweet Almond Oil"],
     howToUse: "Dab onto dry lips throughout the day as needed."
@@ -572,34 +572,10 @@ const products = [
     skinType: "Normal to Oily",
     price: 2200,
     rating: 4.6,
-    image: img("The Ordinary AHA 30% + BHA 2% Peeling Solution.jpg"),
+    image: img("The Ordinary AHA 30% + BHA 2% Peeling Solution.png"),
     description: "Potent weekly exfoliating mask that clears congestion and boosts radiance.",
     ingredients: ["30% AHA (Glycolic, Lactic)", "2% BHA (Salicylic)", "Tasmanian Pepperberry"],
     howToUse: "Apply evenly to clean, dry skin. Leave on for no more than 10 minutes, then rinse thoroughly. Use once a week at night."
-  },
-  {
-    id: 49,
-    name: "Aztec Secret Indian Healing Clay",
-    category: "Cleanser",
-    skinType: "Oily & Acne-Prone",
-    price: 1900,
-    rating: 4.5,
-    image: img("Aztec Secret Indian Healing Clay.jfif"),
-    description: "Deep-pore cleansing clay mask that draws out oil and impurities.",
-    ingredients: ["100% Natural Calcium Bentonite Clay"],
-    howToUse: "Mix equal parts clay and water (or apple cider vinegar) in a non-metal bowl, apply for 10–15 minutes, and rinse off with warm water."
-  },
-  {
-    id: 50,
-    name: "COSRX Acne Pimple Master Patch (24 Patches)",
-    category: "Serum",
-    skinType: "Sensitive & Acne-Prone",
-    price: 900,
-    rating: 4.9,
-    image: img("COSRX Acne Pimple Master Patch (24 Patches).jfif"),
-    description: "Thin hydrocolloid patches that flatten whiteheads and protect blemishes overnight.",
-    ingredients: ["Hydrocolloid", "Cellulose Gum"],
-    howToUse: "Clean and dry the area around the pimple, stick a patch directly over it, and leave on for 6–8 hours or overnight."
   }
 ];
 
