@@ -1,15 +1,12 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import React, { useState, useMemo, useRef } from "react";
+import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from "react-router-dom";
 import "./App.css";
 import productsData from "./Data";
 import { StoreProvider, useStore } from "./Components/StoreContext";
 import Navbar from "./Components/Navbar";
-import ProductCard from "./Components/ProductCard";
 import ProductModal from "./Components/ProductModal";
+import ProductsPage from "./Components/ProductsPage";
 import { LikesPage, BagPage, ProfilePage, AuthPage } from "./Components/Pages";
-
-
-const CATEGORIES = ["All", "Cleanser", "Toner & Essence", "Serum", "Moisturizer", "Sunscreen"];
 
 function getTopRatedProducts(list, count = 3) {
   return [...list]
@@ -17,20 +14,82 @@ function getTopRatedProducts(list, count = 3) {
     .slice(0, count);
 }
 
-function HomePage({ search, onSelect }) {
-  const [category, setCategory] = useState("All");
-  const shopRef = useRef(null);
+function TopProductsSection({ products, onSelect }) {
+  const { addToCart, favorites, toggleFavorite } = useStore();
+  const topThree = useMemo(() => getTopRatedProducts(products, 3), [products]);
 
-  const visible = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return productsData.filter((p) => {
-      const catOk = category === "All" || p.category === category;
-      const qOk = !q || p.name.toLowerCase().includes(q) || p.ingredients.some((i) => i.toLowerCase().includes(q));
-      return catOk && qOk;
-    });
-  }, [search, category]);
+  return (
+    <section className="page-container top-products-section">
+      <div className="top-products-head">
+        <div>
+          <h2>Top products</h2>
+          <p className="muted">The three-step routine our customers return to.</p>
+        </div>
+        <Link to="/products" className="view-all-link">
+          View all products →
+        </Link>
+      </div>
 
-const bestSellers = useMemo(() => getTopRatedProducts(productsData, 3), []);
+      <div className="top-products-grid">
+        {topThree.map((p) => {
+          const liked = favorites.includes(p.id);
+          return (
+            <article className="top-card" key={p.id}>
+              <div className="top-card-media" onClick={() => onSelect(p)}>
+                <img src={p.image} alt={p.name} loading="lazy" />
+                <button
+                  type="button"
+                  className={`like-float ${liked ? "liked" : ""}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFavorite(p.id, p.name);
+                  }}
+                  aria-label="Like product"
+                >
+                  {liked ? "♥" : "♡"}
+                </button>
+              </div>
+
+              <div className="top-card-row">
+                <h3 onClick={() => onSelect(p)}>{p.name}</h3>
+                <span className="top-card-price">{p.price.toLocaleString()} DZD</span>
+              </div>
+
+              <p className="top-card-sub">
+                {p.category}
+                {p.size ? ` · ${p.size}` : ""}
+              </p>
+
+              <button
+                type="button"
+                className="top-add-btn"
+                onClick={() => addToCart(p)}
+              >
+                Add to bag
+              </button>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function HomePage({ search, searchFocused, onSelect }) {
+  const navigate = useNavigate();
+  const bestSellers = useMemo(() => getTopRatedProducts(productsData, 3), []);
+
+  // When user clicks or types in the search bar, hide hero & show ALL products only
+  if (searchFocused || search.trim().length > 0) {
+    return (
+      <ProductsPage
+        products={productsData}
+        search={search}
+        onSelect={onSelect}
+        showHeading={false}
+      />
+    );
+  }
 
   return (
     <>
@@ -38,41 +97,22 @@ const bestSellers = useMemo(() => getTopRatedProducts(productsData, 3), []);
         <div className="hero-left">
           <span className="kicker">THE BARRIER CARE COLLECTION</span>
           <h1>A little kinder to your skin.</h1>
-          <p>Three everyday essentials to cleanse gently, replenish moisture, and care for your skin barrier.</p>
-          <button type="button" className="dark-cta" onClick={() => shopRef.current?.scrollIntoView({ behavior: "smooth" })}>
+          <p>
+            Three everyday essentials to cleanse gently, replenish moisture, and care for your skin barrier.
+          </p>
+          <Link to="/products" className="dark-cta">
             Shop the collection
-          </button>
+          </Link>
           <span className="hero-foot">• 01 / THE DAILY ESSENTIALS</span>
         </div>
         <div className="hero-right">
-          <img src={productsData[5].image} alt="Cura daily essentials" />
+          <img src={productsData[5]?.image} alt="Cura daily essentials" />
         </div>
       </section>
 
-      <main className="page-container" ref={shopRef}>
-        <div className="section-head">
-          <div>
-            <span className="kicker">THE DAILY ESSENTIALS</span>
-            <h2>The good stuff.</h2>
-            <p className="muted">A gentler routine starts with these.</p>
-          </div>
-          <div className="cat-row">
-            {CATEGORIES.map((c) => (
-              <button key={c} type="button" className={`cat-pill ${category === c ? "active" : ""}`} onClick={() => setCategory(c)}>
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
+      <TopProductsSection products={productsData} onSelect={onSelect} />
 
-        <div className="products-3col">
-          {visible.map((p, idx) => (
-            <ProductCard key={p.id} product={p} code={`0${(idx % 9) + 1}`} onSelect={onSelect} />
-          ))}
-        </div>
-      </main>
-
-<section className="bestsellers-band" id="bestsellers">
+      <section className="bestsellers-band" id="bestsellers">
         <div className="bestsellers-strip" aria-hidden="true" />
         <div className="bestsellers-main">
           <span className="kicker clay-kicker">THE CURA EDIT</span>
@@ -81,11 +121,7 @@ const bestSellers = useMemo(() => getTopRatedProducts(productsData, 3), []);
 
           <div className="bestsellers-grid">
             {bestSellers.map((p) => (
-              <article
-                className="bs-card"
-                key={p.id}
-                onClick={() => onSelect(p)}
-              >
+              <article className="bs-card" key={p.id} onClick={() => onSelect(p)}>
                 <div className="bs-photo">
                   <img src={p.image} alt={p.name} />
                 </div>
@@ -104,17 +140,14 @@ const bestSellers = useMemo(() => getTopRatedProducts(productsData, 3), []);
           <button
             type="button"
             className="bs-cta"
-            onClick={() => {
-              setCategory("All");
-              shopRef.current?.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={() => navigate("/products")}
           >
-            Shop best sellers ↗
+            Shop best sellers
           </button>
         </div>
       </section>
 
-<footer className="cura-footer">
+      <footer className="cura-footer">
         <div className="footer-top">
           <div>
             <strong className="cura-logo">Cura</strong>
@@ -123,8 +156,8 @@ const bestSellers = useMemo(() => getTopRatedProducts(productsData, 3), []);
           <div className="footer-cols">
             <div>
               <h4>SHOP</h4>
-              <Link to="/">Shop all</Link>
-              <Link to="/#bestsellers">Bestsellers</Link>
+              <Link to="/products">Shop all</Link>
+              <Link to="/products">Bestsellers</Link>
               <Link to="/likes">TOP PRODUCTS</Link>
             </div>
           </div>
@@ -144,19 +177,46 @@ const bestSellers = useMemo(() => getTopRatedProducts(productsData, 3), []);
 
 function AppShell() {
   const { toast } = useStore();
+  const location = useLocation();
   const [search, setSearch] = useState("");
+  const [searchFocused, setSearchFocused] = useState(false);
   const [selected, setSelected] = useState(null);
+  const appRef = useRef(null);
+
+  const isSearching = searchFocused || search.trim().length > 0;
+  const stageKey = `${location.pathname}-${isSearching ? "search" : "browse"}`;
 
   return (
-    <div className="cura-app">
-      <Navbar search={search} setSearch={setSearch} />
-      <Routes>
-        <Route path="/" element={<HomePage search={search} onSelect={setSelected} />} />
-        <Route path="/likes" element={<LikesPage onSelect={setSelected} />} />
-        <Route path="/bag" element={<BagPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/auth" element={<AuthPage />} />
-      </Routes>
+    <div className="cura-app" ref={appRef}>
+      <Navbar
+        search={search}
+        setSearch={setSearch}
+        setSearchFocused={setSearchFocused}
+      />
+
+      <div key={stageKey} className="page-stage">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                search={search}
+                searchFocused={searchFocused}
+                onSelect={setSelected}
+              />
+            }
+          />
+          <Route
+            path="/products"
+            element={<ProductsPage products={productsData} search="" onSelect={setSelected} />}
+          />
+          <Route path="/likes" element={<LikesPage onSelect={setSelected} />} />
+          <Route path="/bag" element={<BagPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/auth" element={<AuthPage />} />
+        </Routes>
+      </div>
+
       <ProductModal product={selected} onClose={() => setSelected(null)} />
       {toast && <div className="toast">{toast}</div>}
     </div>

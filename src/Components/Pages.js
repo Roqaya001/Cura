@@ -14,7 +14,7 @@ export function LikesPage({ onSelect }) {
           <span className="kicker">SAVED WISHLIST</span>
           <h1>Likes ({liked.length})</h1>
         </div>
-        <Link to="/" className="ghost-link">Back to shop ↗</Link>
+        <Link to="/" className="ghost-link">Back to shop</Link>
       </div>
       {liked.length === 0 ? (
         <div className="empty-panel">

@@ -299,6 +299,283 @@ const products = [
     description: "Ultra-light, non-greasy sunscreen offering high protection with zero white cast.",
     ingredients: ["Mexoryl 400", "Vitamin E", "Thermal Spring Water"],
     howToUse: "Shake well and apply generously to face and neck 15 minutes before sun exposure. Reapply every 2 hours."
+  },
+
+{
+    id: 26,
+    name: "Garnier SkinActive Micellar Cleansing Water (Pink Cap)",
+    category: "Cleanser",
+    skinType: "Sensitive",
+    price: 950,
+    rating: 4.4,
+    image: img("La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF 50+.avif"),
+    description: "Affordable everyday makeup remover suitable for all skin types, including sensitive skin.",
+    ingredients: ["Glycerin", "Hexylene Glycol", "Poloxamer 184"],
+    howToUse: "Saturate a cotton pad and press gently over closed eyes and face to dissolve makeup."
+  },
+  {
+    id: 27,
+    name: "Simple Kind to Skin Refreshing Facial Wash",
+    category: "Cleanser",
+    skinType: "Sensitive",
+    price: 1100,
+    rating: 4.3,
+    description: "A 100% soap-free gel wash that leaves skin feeling clean, fresh, and hydrated.",
+    ingredients: ["Pro-Vitamin B5", "Vitamin E", "Triple Purified Water"],
+    howToUse: "Lather a small amount in hands, massage onto damp skin, and rinse off."
+  },
+  {
+    id: 28,
+    name: "Banila Co Clean It Zero Cleansing Balm",
+    category: "Cleanser",
+    skinType: "All Skin",
+    price: 2600,
+    rating: 4.7,
+    description: "A sorbet-like balm that melts away waterproof makeup and sunscreen effortlessly.",
+    ingredients: ["Acerola Extract", "Vitamin C", "Vitamin E"],
+    howToUse: "Scoop a small amount onto dry hands, massage onto dry face, add water to emulsify, and rinse."
+  },
+  {
+    id: 29,
+    name: "Neutrogena Hydro Boost Water Gel Cleanser",
+    category: "Cleanser",
+    skinType: "Normal to Oily",
+    price: 1700,
+    rating: 4.4,
+    description: "Lightweight foaming gel that lifts away impurities while boosting hydration.",
+    ingredients: ["Hyaluronic Acid", "Glycerin"],
+    howToUse: "Wet face, pump into hands, work into a lather, massage gently, and rinse."
+  },
+  {
+    id: 30,
+    name: "The Ordinary Squalane Cleanser",
+    category: "Cleanser",
+    skinType: "Dry & Sensitive",
+    price: 2100,
+    rating: 4.5,
+    description: "A moisturizing balm-to-oil cleanser that removes makeup and leaves skin smooth.",
+    ingredients: ["Squalane", "Sucrose Stearate", "Glycerin"],
+    howToUse: "Rub product between palms for 10–30 seconds until it melts into an oil, massage onto dry face, and rinse."
+  },
+  {
+    id: 31,
+    name: "Some By Mi AHA BHA PHA 30 Days Miracle Toner",
+    category: "Toner & Essence",
+    skinType: "Oily & Acne-Prone",
+    price: 2300,
+    rating: 4.5,
+    description: "Gentle exfoliating toner formulated to clear pores and calm breakouts.",
+    ingredients: ["Tea Tree Leaf Water", "Niacinamide", "Salicylic Acid"],
+    howToUse: "Soak a cotton pad and wipe gently over the face after cleansing."
+  },
+  {
+    id: 32,
+    name: "Thayers Alcohol-Free Rose Petal Witch Hazel Toner",
+    category: "Toner & Essence",
+    skinType: "Normal to Dry",
+    price: 1800,
+    rating: 4.3,
+    description: "Refreshing botanical toner that tightens pores and softens skin.",
+    ingredients: ["Witch Hazel", "Rose Water", "Aloe Vera"],
+    howToUse: "Apply with a cotton ball or pad after cleansing, morning and evening."
+  },
+  {
+    id: 33,
+    name: "The Ordinary Salicylic Acid 2% Solution",
+    category: "Serum",
+    skinType: "Oily & Acne-Prone",
+    price: 1600,
+    rating: 4.5,
+    description: "Targeted BHA treatment that unclogs pores and fights active blemishes.",
+    ingredients: ["2% Salicylic Acid", "Witch Hazel"],
+    howToUse: "Apply a small dot directly onto blemishes or a thin layer over acne-prone areas at night."
+  },
+  {
+    id: 34,
+    name: "L'Oréal Paris Revitalift 1.5% Pure Hyaluronic Acid Serum",
+    category: "Serum",
+    skinType: "All Skin",
+    price: 2600,
+    rating: 4.6,
+    description: "Fast-absorbing plumping serum that smooths dry skin and fine lines.",
+    ingredients: ["Macro and Micro Hyaluronic Acid", "Glycerin"],
+    howToUse: "Smooth 2–3 drops onto clean, slightly damp skin morning and night."
+  },
+  {
+    id: 35,
+    name: "The Ordinary Alpha Arbutin 2% + HA",
+    category: "Serum",
+    skinType: "All Skin",
+    price: 1900,
+    rating: 4.6,
+    description: "Concentrated serum that fades hyperpigmentation and post-acne dark marks.",
+    ingredients: ["2% Alpha Arbutin", "Hyaluronic Acid"],
+    howToUse: "Apply a few drops to face morning and evening after cleansing."
+  },
+  {
+    id: 36,
+    name: "CeraVe Resurfacing Retinol Serum",
+    category: "Serum",
+    skinType: "Oily & Acne-Prone",
+    price: 3200,
+    rating: 4.7,
+    description: "Gentle retinol serum that smooths post-acne marks and refines pores.",
+    ingredients: ["Encapsulated Retinol", "Licorice Root Extract", "Ceramides"],
+    howToUse: "Apply evenly to dry skin at night. Start 2–3 times a week and wear sunscreen daily."
+  },
+  {
+    id: 37,
+    name: "The Ordinary Retinol 0.5% in Squalane",
+    category: "Serum",
+    skinType: "Normal to Dry",
+    price: 1800,
+    rating: 4.5,
+    description: "Water-free retinol solution that targets fine lines, uneven tone, and texture.",
+    ingredients: ["0.5% Retinol", "Squalane", "Jojoba Oil"],
+    howToUse: "Apply a few drops at night before moisturizer. Avoid using with other strong acids."
+  },
+  {
+    id: 38,
+    name: "Vichy Minéral 89 Hyaluronic Acid Booster",
+    category: "Serum",
+    skinType: "Sensitive",
+    price: 3400,
+    rating: 4.8,
+    description: "Strengthening daily booster that fortifies the skin barrier against pollution.",
+    ingredients: ["89% Vichy Volcanic Water", "Hyaluronic Acid"],
+    howToUse: "Apply 2 pumps to clean skin as the first step of your routine, morning and night."
+  },
+  {
+    id: 39,
+    name: "La Roche-Posay Cicaplast Baume B5+",
+    category: "Moisturizer",
+    skinType: "Dry & Sensitive",
+    price: 2700,
+    rating: 4.9,
+    description: "Multi-purpose soothing balm that repairs irritated, dry, or chapped skin.",
+    ingredients: ["Panthenol (Vitamin B5)", "Madecassoside", "Shea Butter"],
+    howToUse: "Apply a thin layer to dry or irritated areas twice daily."
+  },
+  {
+    id: 40,
+    name: "Avene Cicalfate+ Restorative Protective Cream",
+    category: "Moisturizer",
+    skinType: "Sensitive",
+    price: 2600,
+    rating: 4.7,
+    description: "Rich barrier cream that calms redness and speeds up skin recovery.",
+    ingredients: ["C+-Restore", "Copper-Zinc Sulfate", "Avène Thermal Spring Water"],
+    howToUse: "Apply twice daily to clean, dry skin on affected areas."
+  },
+  {
+    id: 41,
+    name: "Bioderma Atoderm Intensive Baume",
+    category: "Moisturizer",
+    skinType: "Dry & Sensitive",
+    price: 3100,
+    rating: 4.8,
+    description: "Ultra-soothing cream designed for very dry, sensitive, and itchy skin.",
+    ingredients: ["Ceramides", "Vitamin PP (Niacinamide)", "Sunflower Seed Oil"],
+    howToUse: "Apply once or twice daily to thoroughly cleansed face and body."
+  },
+  {
+    id: 42,
+    name: "Embryolisse Lait-Crème Concentré",
+    category: "Moisturizer",
+    skinType: "Normal to Dry",
+    price: 2900,
+    rating: 4.7,
+    description: "Iconic French multitasking moisturizer that doubles as a makeup primer.",
+    ingredients: ["Shea Butter", "Beeswax", "Aloe Vera", "Soy Proteins"],
+    howToUse: "Apply a small amount to clean, dry skin as a daily moisturizer or primer."
+  },
+  {
+    id: 43,
+    name: "The Ordinary Caffeine Solution 5% + EGCG",
+    category: "Serum",
+    skinType: "All Skin",
+    price: 1800,
+    rating: 4.4,
+    description: "Lightweight eye serum that helps reduce puffiness and dark circles.",
+    ingredients: ["5% Caffeine", "EGCG (Green Tea Extract)"],
+    howToUse: "Gently massage a tiny amount onto the eye contour morning and evening."
+  },
+  {
+    id: 44,
+    name: "Beauty of Joseon Revive Eye Serum: Ginseng + Retinal",
+    category: "Serum",
+    skinType: "All Skin",
+    price: 2500,
+    rating: 4.8,
+    description: "Gentle anti-aging eye cream that improves elasticity and smooths fine lines.",
+    ingredients: ["Ginseng Root Extract", "Retinal Liposome", "Niacinamide"],
+    howToUse: "Gently pat a pea-sized amount around the eye area at night."
+  },
+  {
+    id: 45,
+    name: "CeraVe Eye Repair Cream",
+    category: "Moisturizer",
+    skinType: "All Skin",
+    price: 2400,
+    rating: 4.6,
+    description: "Hydrating under-eye cream that brightens dark circles and restores the moisture barrier.",
+    ingredients: ["Ceramides", "Hyaluronic Acid", "Marine & Botanical Complex"],
+    howToUse: "Apply in small dots around the eye area and gently smooth until absorbed."
+  },
+  {
+    id: 46,
+    name: "Laneige Lip Sleeping Mask (Berry)",
+    category: "Moisturizer",
+    skinType: "Dry & Sensitive",
+    price: 2300,
+    rating: 4.9,
+    description: "Rich overnight lip balm that melts away dead skin for soft, plump lips by morning.",
+    ingredients: ["Berry Fruit Complex", "Vitamin C", "Shea Butter", "Coconut Oil"],
+    howToUse: "Apply a generous layer to lips before bed; wipe off excess in the morning."
+  },
+  {
+    id: 47,
+    name: "Vaseline Lip Therapy (Rosy Lips)",
+    category: "Moisturizer",
+    skinType: "Dry & Sensitive",
+    price: 750,
+    rating: 4.7,
+    description: "Budget-friendly moisturizing lip balm that locks in moisture with a subtle tint.",
+    ingredients: ["Petroleum Jelly", "Rose Oil", "Sweet Almond Oil"],
+    howToUse: "Dab onto dry lips throughout the day as needed."
+  },
+  {
+    id: 48,
+    name: "The Ordinary AHA 30% + BHA 2% Peeling Solution",
+    category: "Serum",
+    skinType: "Normal to Oily",
+    price: 2200,
+    rating: 4.6,
+    description: "Potent weekly exfoliating mask that clears congestion and boosts radiance.",
+    ingredients: ["30% AHA (Glycolic, Lactic)", "2% BHA (Salicylic)", "Tasmanian Pepperberry"],
+    howToUse: "Apply evenly to clean, dry skin. Leave on for no more than 10 minutes, then rinse thoroughly. Use once a week at night."
+  },
+  {
+    id: 49,
+    name: "Aztec Secret Indian Healing Clay",
+    category: "Cleanser",
+    skinType: "Oily & Acne-Prone",
+    price: 1900,
+    rating: 4.5,
+    description: "Deep-pore cleansing clay mask that draws out oil and impurities.",
+    ingredients: ["100% Natural Calcium Bentonite Clay"],
+    howToUse: "Mix equal parts clay and water (or apple cider vinegar) in a non-metal bowl, apply for 10–15 minutes, and rinse off with warm water."
+  },
+  {
+    id: 50,
+    name: "COSRX Acne Pimple Master Patch (24 Patches)",
+    category: "Serum",
+    skinType: "Sensitive & Acne-Prone",
+    price: 900,
+    rating: 4.9,
+    description: "Thin hydrocolloid patches that flatten whiteheads and protect blemishes overnight.",
+    ingredients: ["Hydrocolloid", "Cellulose Gum"],
+    howToUse: "Clean and dry the area around the pimple, stick a patch directly over it, and leave on for 6–8 hours or overnight."
   }
 ];
 
