@@ -54,7 +54,7 @@ export default function Navbar({ search, setSearch, setSearchFocused }) {
   return (
     <header className="cura-nav">
       <Link to="/" className="cura-logo" onClick={handleClear}>
-        Cura
+        Dermura
       </Link>
 
       <div className={`cura-search ${localFocus || search ? "is-active" : ""}`}>
