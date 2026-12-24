@@ -247,7 +247,7 @@ const products = [
     skinType: "All Skin",
     price: 2500,
     rating: 4.9,
-    image: img("Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+.png"),
+    image: img("Beauty of Joseon Relief Sun_ Rice + Probiotics SPF 50+.png"),
     description: "Creamy, moisturizer-like Korean sunscreen that leaves a natural dewy finish.",
     ingredients: ["30% Rice Extract", "Grain Probiotics", "Niacinamide"],
     howToUse: "Apply two finger-lengths evenly over face as the final step of your morning routine."
@@ -308,7 +308,7 @@ const products = [
     skinType: "Sensitive",
     price: 950,
     rating: 4.4,
-    image: img("Garnier SkinActive Micellar Cleansing Water (Pink Cap).png"),
+    image: img("garnier skinactive micellar cleansing water (pink cap).png"),
     description: "Affordable everyday makeup remover suitable for all skin types, including sensitive skin.",
     ingredients: ["Glycerin", "Hexylene Glycol", "Poloxamer 184"],
     howToUse: "Saturate a cotton pad and press gently over closed eyes and face to dissolve makeup."
@@ -524,7 +524,7 @@ const products = [
     skinType: "All Skin",
     price: 2500,
     rating: 4.8,
-    image: img("Beauty of Joseon Revive Eye Serum Ginseng + Retinal.png"),
+    image: img("Beauty of Joseon Revive Eye Serum_ Ginseng + Retinal.png"),
     description: "Gentle anti-aging eye cream that improves elasticity and smooths fine lines.",
     ingredients: ["Ginseng Root Extract", "Retinal Liposome", "Niacinamide"],
     howToUse: "Gently pat a pea-sized amount around the eye area at night."
