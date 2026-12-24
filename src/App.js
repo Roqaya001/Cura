@@ -111,7 +111,7 @@ function HomePage({ search, searchFocused, onSelect }) {
           <span className="hero-foot">• 01 / THE DAILY ESSENTIALS</span>
         </div>
         <div className="hero-right">
-          <img src={productsData[5]?.image} alt="Cura daily essentials" />
+          <img src={productsData[47]?.image} alt="Cura daily essentials" />
         </div>
       </section>
 
