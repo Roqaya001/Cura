@@ -120,7 +120,7 @@ function HomePage({ search, searchFocused, onSelect }) {
       <section className="bestsellers-band" id="bestsellers">
         <div className="bestsellers-strip" aria-hidden="true" />
         <div className="bestsellers-main">
-          <span className="kicker clay-kicker">THE CURA EDIT</span>
+          <span className="kicker clay-kicker">THE DERMURA EDIT</span>
           <h2>Best Sellers</h2>
           <p className="bestsellers-sub">Three everyday essentials for a gentler routine.</p>
 
@@ -155,7 +155,7 @@ function HomePage({ search, searchFocused, onSelect }) {
       <footer className="cura-footer">
         <div className="footer-top">
           <div>
-            <strong className="cura-logo">Cura</strong>
+            <strong className="cura-logo">Dermua</strong>
             <p className="muted">Gentle skincare for everyday.</p>
           </div>
           <div className="footer-cols">
@@ -169,7 +169,7 @@ function HomePage({ search, searchFocused, onSelect }) {
         </div>
         <hr className="footer-divider" />
         <div className="footer-bottom">
-          <span>© 2026 Cura Skincare</span>
+          <span>© 2026 Dermura Skincare</span>
           <div className="footer-legal">
             <Link to="/profile">Privacy policy</Link>
             <Link to="/auth">Terms of use</Link>
